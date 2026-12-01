@@ -29,6 +29,7 @@ Web hosting with PHP 7.4 or later, shared hosting included. No database: the sta
 - **Ensemble code:** if `ENSEMBLE_CODE` is set, the address for the performers carries it (`…/elan/?code=4719`) and the displays show nothing without it. Without a code, anyone who knows the address can watch the timer, but only the conductor can control it.
 - **Pedal or keyboard (conductor):** right or down arrow, Page Down, Space or Enter act as the main button (Start, Pause, Resume); left or up arrow, Page Up act as Reset.
 - The top bar of the conductor's page shows how many displays are connected.
+- **Screen on, full screen (conductor):** while you are logged in, the conductor's page keeps the screen on, as the displays do, so a tablet or phone does not dim during the piece. *Full screen* in the top bar hides the browser's bars; Esc or *Exit full screen* leaves it. On iPhone, Safari has no full screen for web pages and the button is not shown; keeping the screen on needs iOS 16.4 or later.
 
 ## Security
 

@@ -45,6 +45,7 @@
   }
   function showLogin(msg) {
     token = null; ss.del('elan.token');
+    releaseAwake(); // logged out or session expired: the screen may dim again
     $('login').hidden = false; $('loginMsg').textContent = msg;
     $('pw').focus();
   }
@@ -63,6 +64,7 @@
         return;
       }
       token = j.token; ss.set('elan.token', token, remember);
+      keepAwake();
       $('login').hidden = true; $('pw').value = ''; $('loginMsg').textContent = '';
       if (S.since === null && S.acc === 0) setInputs(S.target);
     } catch (err) { if (err.message !== 'https') $('loginMsg').textContent = 'The server does not answer.'; }
@@ -181,6 +183,37 @@
     setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000);
   });
 
+  // ---- screen kept on while logged in, as on the performers' displays ----
+  // The browser drops the lock when the page is hidden (other app, screen off): it is asked
+  // again when the page comes back, and at the next touch if a request was refused.
+  let wake = null;
+  async function keepAwake() {
+    if (!token || wake || document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
+    try { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } catch (e) {}
+  }
+  function releaseAwake() { if (wake) { wake.release().catch(() => {}); wake = null; } }
+  document.addEventListener('visibilitychange', keepAwake);
+  document.addEventListener('pointerdown', keepAwake);
+  document.addEventListener('keydown', keepAwake); // a pedal press counts as a touch
+
+  // ---- full screen ----
+  // Not available on iPhone (Safari has no full screen for pages): the button stays hidden there.
+  const root = document.documentElement, fsB = $('fsBtn');
+  const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (root.requestFullscreen || root.webkitRequestFullscreen) fsB.hidden = false;
+  fsB.addEventListener('click', e => {
+    e.currentTarget.blur();
+    try {
+      const p = fsElement() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+                            : (root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen());
+      p && p.catch && p.catch(() => {});
+    } catch (err) {}
+    keepAwake();
+  });
+  const fsChanged = () => { fsB.textContent = fsElement() ? 'Exit full screen' : 'Full screen'; };
+  document.addEventListener('fullscreenchange', fsChanged);
+  document.addEventListener('webkitfullscreenchange', fsChanged);
+
   // ---- what changes with the state ----
   const HEX = /^#[0-9a-f]{6}$/i;
   function ink(hex) {
@@ -223,7 +256,7 @@
     requestAnimationFrame(frame);
   }
 
-  if (token) { $('login').hidden = true; api('state').then(() => { if (S.since === null && S.acc === 0) setInputs(S.target); }).catch(() => {}); }
+  if (token) { $('login').hidden = true; keepAwake(); api('state').then(() => { if (S.since === null && S.acc === 0) setInputs(S.target); }).catch(() => {}); }
   else $('pw').focus();
   poll();
   requestAnimationFrame(frame);
