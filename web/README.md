@@ -51,6 +51,7 @@ Web hosting with PHP 7.4 or later, shared hosting included. No database: the sta
 | `director.html`, `director.js` | conductor's page |
 | `index.html`, `display.js` | performers' display |
 | `timer.js` | code shared by the two pages: seven-segment digits, clock offset, time computation |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | browser and home-screen icons, the app's icon (the display colon, one dot per phase), drawn from the app's launcher icon |
 | `qrcode.js` | QR code generator by Kazuhiko Arase (qrcode-generator 2.0.4, MIT licence), used unchanged by the conductor's page |
 | `.htaccess`, `data/.htaccess`, `data/index.html` | protections: no indexing, security headers, `config.php` and `data/` not readable from the web |
 
