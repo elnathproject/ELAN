@@ -1,0 +1,1 @@
+Set the countdown to 0:00 to use the stopwatch only: it now starts straight away, instead of after a one-second countdown.
