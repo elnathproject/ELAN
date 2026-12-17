@@ -18,14 +18,14 @@ RepoType: git
 Repo: https://github.com/elnathproject/ELAN.git
 
 Builds:
-  - versionName: 1.0.4
-    versionCode: 5
-    commit: 54530f78f01e2c1fed437d54c814b7e21ad4bdac
+  - versionName: 1.0.5
+    versionCode: 6
+    commit: 0480f6c9063b09430934186339b663ab9ffb3711
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.0.4
-CurrentVersionCode: 5
+CurrentVersion: 1.0.5
+CurrentVersionCode: 6
