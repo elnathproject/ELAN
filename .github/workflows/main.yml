@@ -22,11 +22,24 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v3
 
+      - name: Signing key from the repository secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ELAN_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Missing secret ELAN_KEYSTORE_BASE64: the APK would not be signed with the fixed key."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/elan.p12"
+          echo "ELAN_KEYSTORE=$RUNNER_TEMP/elan.p12" >> "$GITHUB_ENV"
+
       - name: Build
-        run: ./gradlew assembleDebug --no-daemon
+        env:
+          ELAN_KEYSTORE_PASSWORD: ${{ secrets.ELAN_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk Elan.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Elan.apk
 
       - name: Keep the APK of every build
         uses: actions/upload-artifact@v4
@@ -49,3 +62,7 @@ jobs:
           body_path: release_body.txt
           files: Elan.apk
           make_latest: true
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/elan.p12"

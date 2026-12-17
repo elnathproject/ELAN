@@ -45,7 +45,7 @@ To install it on your phone:
 2. Open the downloaded file. The first time, Android asks you to allow installs from that source (your browser or file manager): allow it.
 3. Google Play Protect may warn that the developer is unknown; choose to install anyway.
 
-To update, download the new APK and install it over the old one. If Android refuses because the signature differs, uninstall the old version first; the colour settings are stored inside the app and are lost in that case.
+To update, download the new APK and install it over the old one: the colour settings stay. Versions up to 1.0.5 were signed with a different key each time, so moving from one of them to 1.0.6 or later needs one last reinstall: uninstall the old version, then install the new one. The colour settings are stored inside the app and are lost in that case.
 
 ## For ensembles: web version
 

@@ -1,0 +1,1 @@
+From this version on, updates of the APK from GitHub install over the app and keep your settings: every APK is now signed with the same key. Coming from an APK of 1.0.5 or earlier, one last reinstall is needed: uninstall Élan, then install this version; the colours go back to the default ones. The app itself is unchanged.
