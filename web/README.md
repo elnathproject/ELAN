@@ -2,7 +2,7 @@
 
 The web version of Élan for a group of musicians: a conductor controls one timer from a password-protected page, and the performers watch it full screen on their phones or tablets by opening an address. Nothing to install on the devices: any recent browser works.
 
-Like the app, the timer counts down and, at zero, turns into a stopwatch by itself. The conductor sets the length, starts, pauses, resumes and resets; chooses the colours of the two phases; can make the performers' phones vibrate at zero. A Bluetooth page-turner pedal or a keyboard works on the conductor's page as in the app.
+Like the app, the timer counts down and, at zero, turns into a stopwatch by itself. The conductor sets the length, starts, pauses, resumes and resets; chooses the colours of the two phases; can make the performers' phones vibrate at zero. With the length set to 0:00 there is no countdown: the stopwatch starts directly. A Bluetooth page-turner pedal or a keyboard works on the conductor's page as in the app.
 
 ## How it stays in time
 

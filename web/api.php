@@ -44,7 +44,7 @@ function color_or_null($c) { return is_string($c) && preg_match('/^#[0-9a-fA-F]{
 function seconds_in($v) {
   $s = is_numeric($v) ? (float)$v : 0.0;
   if (!is_finite($s)) $s = 0.0;
-  return (int) max(1, min(MAX_TARGET_S, round($s)));
+  return (int) max(0, min(MAX_TARGET_S, round($s))); // 0: stopwatch only
 }
 // the same computer as the server, and not through a proxy (which would make every visitor look local)
 function is_local() {
@@ -130,7 +130,7 @@ $DEFAULTS = [
 $S += $DEFAULTS;
 // the file is trusted only as far as its types: whatever it holds, the pages receive clean values
 $S['rev'] = (int)$S['rev'];
-$S['target'] = max(1000, min(MAX_TARGET_S * 1000, (int)$S['target']));
+$S['target'] = max(0, min(MAX_TARGET_S * 1000, (int)$S['target']));
 $S['acc'] = max(0, (int)$S['acc']);
 $S['since'] = is_numeric($S['since']) ? (int)$S['since'] : null;
 $S['until'] = $S['since'] !== null && is_numeric($S['until']) ? (int)$S['until'] : null;

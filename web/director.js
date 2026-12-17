@@ -89,7 +89,7 @@
   function readSeconds() {
     const m = Math.max(0, Math.min(999, parseInt(minI.value, 10) || 0));
     const s = Math.max(0, Math.min(59, parseInt(secI.value, 10) || 0));
-    return Math.max(1, m * 60 + s);
+    return m * 60 + s; // 0: stopwatch only
   }
   function setInputs(ms) { const t = Math.round(ms / 1000); minI.value = Math.floor(t / 60); secI.value = t % 60; }
   async function send(a, extra) {

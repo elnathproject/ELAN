@@ -249,7 +249,7 @@ body[data-phase="count"] #prefs, body[data-phase="run"] #prefs { display: none; 
   let raf = 0, sound = false, wake = null, audio = null, hideTimer = 0;
   let curText = '01:00';
 
-  try { const s = localStorage.getItem('cd-target'); if (s) target = Math.max(1000, +s); } catch (e) {}
+  try { const s = localStorage.getItem('cd-target'); if (s !== null && +s >= 0) target = +s; } catch (e) {}
 
   // ---- Seven-segment digits drawn on a canvas, as large as possible ----
   const SEG = { 0:'abcdef', 1:'bc', 2:'abged', 3:'abgcd', 4:'fgbc', 5:'afgcd', 6:'afgedc', 7:'abc', 8:'abcdefg', 9:'abcdfg' };
@@ -336,7 +336,7 @@ body[data-phase="count"] #prefs, body[data-phase="run"] #prefs { display: none; 
   function readInputs() {
     const m = Math.max(0, Math.min(999, parseInt(minI.value, 10) || 0));
     const s = Math.max(0, Math.min(59, parseInt(secI.value, 10) || 0));
-    target = Math.max(1, m * 60 + s) * 1000;
+    target = (m * 60 + s) * 1000; // 0: stopwatch only
     try { localStorage.setItem('cd-target', target); } catch (e) {}
   }
   function fmt(t) {
@@ -422,9 +422,10 @@ body[data-phase="count"] #prefs, body[data-phase="run"] #prefs { display: none; 
 
   function start() {
     unlockAudio(); readInputs();
-    phase = 'count'; startAt = Date.now(); pausedAt = null;
-    body.dataset.phase = 'count'; body.classList.remove('paused');
-    label.textContent = 'Countdown';
+    // With the countdown at 0 the stopwatch starts at once, without the signals given at zero.
+    phase = target > 0 ? 'count' : 'run'; startAt = Date.now(); pausedAt = null;
+    body.dataset.phase = phase; body.classList.remove('paused');
+    label.textContent = phase === 'count' ? 'Countdown' : 'Elapsed time';
     setup.hidden = true; mainB.textContent = 'Pause';
     keepAwake(); cancelAnimationFrame(raf); loop(); immerse();
   }
@@ -508,7 +509,7 @@ body[data-phase="count"] #prefs, body[data-phase="run"] #prefs { display: none; 
     else goFull();
   });
   document.addEventListener('fullscreenchange', () => { $('full').textContent = isFull() ? 'Exit' : 'Full screen'; setTimeout(fit, 150); });
-  mainB.addEventListener('click', () => { if (phase === 'count' && pausedAt === null) goFull(); });
+  mainB.addEventListener('click', () => { if ((phase === 'count' || (phase === 'run' && target === 0)) && pausedAt === null) goFull(); });
 
   // ---- Settings: countdown and stopwatch colours ----
   const DEFAULTS = { count: '#f2a541', run: '#9fe3d6' };

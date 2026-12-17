@@ -23,6 +23,7 @@ In landscape: the countdown in amber, then the stopwatch in aqua once zero has p
 ## Features
 
 - **Countdown, then stopwatch.** Set the duration in minutes and seconds, or pick a preset (0:10, 0:30, 1:00, 3:00, 5:00, 10:00). At zero the app switches to the stopwatch without any input, with a colour change and a flash.
+- **Stopwatch only.** Set the countdown to 0:00 and Start runs the stopwatch straight away, with no flash or sound.
 - **Full-screen digits.** In portrait, minutes sit above seconds; in landscape they share a single row. Either way they take the full available height.
 - **Foot pedal.** A Bluetooth page-turner pedal, like those used for PDF scores, works as the two buttons: forward is Start, Pause and Resume, back is Reset. Arrow keys, Page Up/Down, Space and Enter are all recognised, so any pedal mode works, as does a Bluetooth keyboard.
 - **Silent by default.** Sound starts off every time the app opens. Turn it on with the Sound button at the top to get a double tone and a vibration at zero.
